@@ -2,108 +2,183 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>מתארך התעודות</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Secular+One&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:#f2f2f7;--card:#fff;--fill:rgba(118,118,128,.12);--thumb:#fff;--text:#1c1c1e;--muted:#6c6c70;--line:rgba(60,60,67,.18);--accent:#0066cc;--on-accent:#fff;--warn:#9a5200}
-@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fill:rgba(118,118,128,.26);--thumb:#636366;--text:#f5f5f7;--muted:#a1a1a6;--line:rgba(84,84,88,.6);--accent:#409cff;--on-accent:#00152b;--warn:#ffb340}}
+:root{color-scheme:light dark;
+  --bg:#eef1f0;--surface:#fff;--field:#f5f7f6;--ink:#131a18;--ink2:#5a6662;--line:#dfe5e3;
+  --accent:#0b6e5f;--accent-soft:#e2f1ed;--on-accent:#fff;--bar:rgba(238,241,240,.8);
+  --shadow:0 1px 2px rgba(16,32,28,.05),0 8px 24px -12px rgba(16,32,28,.14);
+  --pop:0 2px 6px rgba(16,32,28,.1),0 24px 48px -12px rgba(16,32,28,.3);
+  --body:Heebo,-apple-system,system-ui,"Segoe UI",Arial,sans-serif;--title:"Secular One",Heebo,system-ui,sans-serif;
+  --spring:cubic-bezier(.22,1,.36,1)}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e1211;--surface:#171d1b;--field:#202826;--ink:#e9efed;--ink2:#99a6a2;--line:#2c3633;
+  --accent:#4cc6ad;--accent-soft:#163b34;--on-accent:#04231d;--bar:rgba(14,18,17,.8);
+  --shadow:0 1px 2px rgba(0,0,0,.4);--pop:0 24px 48px -12px rgba(0,0,0,.7)}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:106.25%/1.5 -apple-system,system-ui,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:46rem;margin:0 auto;padding:2.5rem 1rem 3rem}
-h1{margin:0;font-size:2.1rem;line-height:1.15;letter-spacing:-.022em;font-weight:700}
-h2{margin:0;font-size:1.25rem;line-height:1.25;letter-spacing:-.012em}
-p.sub{margin:.4rem 0 1.75rem;color:var(--muted)}
-.label{margin:0 1rem .4rem;font-size:.85rem;color:var(--muted);font-weight:600}
-.group{background:var(--card);border-radius:14px;margin-bottom:1.5rem;overflow:hidden}
-.row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:3.1rem;padding:.35rem 1rem;flex-wrap:wrap}
-.row+.row,.row+.hint,.hint+.row{border-top:1px solid var(--line)}
-.row>span{flex:0 0 auto}
-select,input[type=number],input[type=text]{font:inherit;color:var(--accent);background:transparent;border:0;border-radius:8px;padding:.45rem .5rem;flex:1 1 8rem;min-width:0;text-align:end;text-align-last:end}
-input[type=text],input[type=number]{color:var(--text);background:var(--fill)}
-input::placeholder{color:var(--muted)}
-:disabled{opacity:.35}
-:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-.seg{display:flex;background:var(--fill);border-radius:10px;padding:2px;margin-inline-start:auto}
-.seg button{border:0;background:transparent;color:var(--text);padding:.3rem .9rem;border-radius:8px;font-size:.9rem;min-height:2.1rem}
-.seg button[aria-pressed=true]{background:var(--thumb);box-shadow:0 1px 4px rgba(0,0,0,.16);font-weight:600}
-input[type=checkbox]{inline-size:1.35rem;block-size:1.35rem;accent-color:var(--accent);flex:0 0 auto}
-label.check{flex-wrap:nowrap;cursor:pointer}
-small{display:block;color:var(--muted);font-size:.82rem}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:.55rem 1rem;background:var(--fill);color:var(--accent);touch-action:manipulation}
-button:active{transform:scale(.97)}
-button:disabled{cursor:default}
-.actions{display:flex;gap:.75rem;margin-bottom:1.5rem}
-.actions .primary{flex:1;background:var(--accent);color:var(--on-accent);font-weight:600;min-height:3.1rem;border-radius:14px}
-.actions button[type=reset]{border-radius:14px}
-.card{background:var(--card);border-radius:14px;padding:1rem;margin-bottom:1.5rem}
-.head{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
-.tablewrap{overflow-x:auto;margin-top:.5rem}
-table{border-collapse:collapse;width:100%}
-th,td{border-bottom:1px solid var(--line);padding:.55rem .5rem;text-align:start;white-space:nowrap}
-tr:last-child td{border-bottom:0}
-th{font-size:.8rem;letter-spacing:.01em;color:var(--muted);font-weight:600}
-td{font-variant-numeric:tabular-nums}
-td.num{direction:ltr;text-align:right}
-.warn{color:var(--warn)}
-.hint{margin:0;padding:.6rem 1rem;font-size:.85rem;color:var(--muted)}
-.hint:empty{display:none}
-ul{margin:.4rem 0 0;padding-inline-start:1.25rem}
-li{margin-bottom:.35rem}
-summary{cursor:pointer;margin-top:.75rem;color:var(--accent)}
-footer{color:var(--muted);font-size:.8rem;letter-spacing:.005em;padding:0 1rem}
-@media (max-width:600px){
-  table,tbody,tr,td{display:block}
-  tr:first-child{display:none}
-  tr{padding:.6rem 0;border-bottom:1px solid var(--line)}
-  tr:last-child{border-bottom:0}
-  td,td.num{display:flex;justify-content:space-between;gap:1rem;border:0;padding:.1rem 0;direction:rtl;white-space:normal}
-  td::before{content:attr(data-label);color:var(--muted);font-size:.85rem}
-  td:empty{display:none}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 100%/1.45 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:74rem;margin:0 auto;padding:0 .75rem 4.5rem}
+header{padding:.75rem .25rem .6rem}
+h1{margin:0;font:400 1.75rem/1.2 var(--title)}
+.layout{display:grid;gap:1.25rem}
+@media (min-width:900px){
+  .layout{grid-template-columns:23rem minmax(0,1fr);align-items:start}
+  aside{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;scrollbar-width:thin;border-radius:20px}
 }
-@media (prefers-reduced-motion:reduce){button:active{transform:none;opacity:.7}}
-@media (prefers-contrast:more){:root{--line:currentColor;--muted:var(--text)}.group,.card,.seg{border:1px solid currentColor}}
+fieldset{margin:0 0 .6rem;padding:.6rem .75rem .75rem;min-width:0;border:0;border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:.75rem;min-height:2rem}
+.cardhead h2{margin:0;font:400 1.05rem/1.3 var(--title)}
+.cardhead button{min-height:2rem;padding:.1rem 1rem;font-size:.9rem}
+.cols3,.cols2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:.1rem;min-width:0;margin-top:.4rem}
+.field>span{font-size:.78rem;color:var(--ink2);font-weight:500}
+.field.set>span{color:var(--accent);font-weight:700}
+button,input{font:inherit;color:var(--ink)}
+input[type=text],.dd{width:100%;min-width:0;min-height:2.4rem;border:1.5px solid transparent;border-radius:12px;background:var(--field);padding:.25rem .65rem;transition:border-color .15s,background-color .15s}
+input:hover:not(:disabled),.dd:hover{border-color:var(--line)}
+.field.set input,.field.set .dd{background:var(--accent-soft);border-color:var(--accent);font-weight:500}
+:disabled{opacity:.4}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+button{cursor:pointer;touch-action:manipulation;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);padding:.45rem 1rem;font-weight:500;transition:transform .12s var(--spring),background-color .15s,border-color .15s}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{cursor:default}
+.dd{display:flex;align-items:center;justify-content:space-between;gap:.5rem;text-align:start;font-weight:400}
+.dd::after{content:"";flex:none;width:.45rem;height:.45rem;border:solid var(--ink2);border-width:0 2px 2px 0;transform:translateY(-.12rem) rotate(45deg);transition:transform .25s var(--spring)}
+.dd[aria-expanded=true]{border-color:var(--accent)}
+.dd[aria-expanded=true]::after{transform:translateY(.12rem) rotate(225deg)}
+
+.menu{position:fixed;z-index:10;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--pop);padding:.5rem;opacity:0;transform:scale(.96);transition:opacity .16s ease,transform .28s var(--spring);pointer-events:none;visibility:hidden}
+.menu.open{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.opts{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:.3rem;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:.15rem}
+.opts button{min-height:2.6rem;padding:.2rem .35rem;border-color:transparent;border-radius:10px;background:var(--field);font-weight:400;line-height:1.25}
+.opts button[aria-selected=true]{background:var(--accent);color:var(--on-accent);font-weight:700}
+.opts button[data-v=""]{grid-column:1/-1;background:transparent;color:var(--ink2);border-color:var(--line)}
+.opts button[data-v=""][aria-selected=true]{background:var(--field);color:var(--ink)}
+.scrim{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.35)}
+@media (max-width:600px){
+  .menu{inset:auto 0 0 0!important;width:auto!important;max-height:72vh!important;border-radius:22px 22px 0 0;padding:.75rem .75rem calc(.75rem + env(safe-area-inset-bottom));transform:translateY(100%)}
+  .menu.open{transform:none}
+}
+@media (min-width:601px){.scrim{display:none}}
+
+.convert{margin-bottom:1rem;padding:1rem 1.25rem;border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
+.convert h2{margin:0 0 .5rem;font:400 1.05rem/1.3 var(--title)}
+.convert dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.75rem;margin:0}
+.convert dt{font-size:.8rem;color:var(--ink2)}
+.convert dd{margin:0;font:400 1.5rem/1.3 var(--title);color:var(--accent)}
+.credit{margin-top:.6rem;text-align:center;font-weight:700;color:var(--ink)}
+.hint{margin:0;padding:.35rem .25rem 0;font-size:.85rem;color:var(--ink2)}
+.hint:empty{display:none}
+.check{display:flex;gap:.75rem;align-items:center;justify-content:space-between;margin-top:.6rem;padding-top:.6rem;border-top:1px solid var(--line);cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;flex:none;margin:0;width:3.1rem;height:1.85rem;border-radius:2rem;background:var(--line);position:relative;cursor:pointer;transition:background-color .2s}
+.check input::before{content:"";position:absolute;top:3px;inset-inline-start:3px;width:calc(1.85rem - 6px);height:calc(1.85rem - 6px);border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .3s var(--spring)}
+.check input:checked{background:var(--accent)}
+.check input:checked::before{transform:translateX(-1.25rem)}
+small{display:block;color:var(--ink2);font-size:.8rem}
+
+.seg{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding:3px;border-radius:12px;background:var(--field)}
+.seg::before{content:"";position:absolute;top:3px;bottom:3px;inset-inline-start:3px;width:calc((100% - 6px) / var(--n));border-radius:9px;background:var(--accent);box-shadow:0 2px 8px -2px rgba(0,0,0,.3);transition:transform .38s var(--spring)}
+.seg[data-i="1"]::before{transform:translateX(-100%)}
+.seg[data-i="2"]::before{transform:translateX(-200%)}
+.seg button{position:relative;border:0;background:transparent;min-height:2.1rem;padding:.1rem .25rem;font-size:.85rem;white-space:nowrap;transition:color .25s,transform .12s var(--spring)}
+.seg button[aria-pressed=true]{color:var(--on-accent);font-weight:700}
+fieldset>.seg{margin-top:.35rem}
+.range{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem;align-items:center;margin-top:.4rem}
+.place{flex-direction:row;align-items:center;justify-content:space-between;gap:.75rem}
+.place .seg{flex:1;max-width:14rem}
+.range input{text-align:center}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap}
+
+.status{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem}
+.count{margin:0;font:400 1.5rem/1.2 var(--title)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem;padding:0;list-style:none}
+.chips button{font-size:.85rem;padding:.2rem .75rem;border:0;border-radius:2rem;color:var(--accent);background:var(--accent-soft)}
+.line{position:relative;height:4.4rem;margin:0 0 1rem;border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+.track{position:absolute;inset:0 1.5rem}
+.track::before{content:"";position:absolute;inset-inline:0;top:1.8rem;height:4px;border-radius:2px;background:var(--line)}
+.tick{position:absolute;top:.75rem;width:16px;height:2.4rem;margin-inline-start:-8px;padding:0;border:0;background:none;border-radius:6px}
+.tick::before{content:"";position:absolute;left:3px;top:.65rem;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);box-sizing:content-box;margin:-2px;transition:transform .25s var(--spring)}
+.tick:hover::before,.tick.on::before{transform:scale(1.7)}
+.yr{position:absolute;bottom:.35rem;font-size:.75rem;color:var(--ink2);font-variant-numeric:tabular-nums}
+
+.results{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1.5rem;padding:1rem 1.25rem;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);border:2px solid transparent;scroll-margin:1rem;transition:border-color .2s}
+.res.on{border-color:var(--accent)}
+.heb{font:400 1.3rem/1.35 var(--title)}
+.meta{grid-column:1;font-size:.9rem;color:var(--ink2)}
+.dates{grid-column:2;grid-row:1/span 2;text-align:end;font-variant-numeric:tabular-nums;align-self:center}
+.greg{display:block;font-size:1.4rem;font-weight:800;color:var(--accent);letter-spacing:-.01em}
+.jul{display:block;font-size:.85rem;color:var(--ink2)}
+.tag{display:inline-block;margin-inline-start:.5rem;padding:.05rem .6rem;border-radius:2rem;background:var(--accent-soft);color:var(--accent);font:500 .78rem var(--body);vertical-align:middle}
+@media (max-width:520px){.res{grid-template-columns:1fr}.dates{grid-column:1;grid-row:auto;text-align:start;margin-top:.35rem}}
+.note,.empty{padding:1.5rem;background:var(--surface);border-radius:20px;box-shadow:var(--shadow)}
+.note h2{margin:0 0 .4rem;font:400 1.4rem/1.3 var(--title)}
+.note p{margin:.3rem 0}
+.empty p{margin:0 0 1rem;color:var(--ink2)}
+.empty button{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.fixes{list-style:none;margin:.9rem 0 0;padding:0;display:grid;gap:.5rem}
+.fixes button{display:block;width:100%;text-align:start;padding:.65rem 1rem}
+summary{cursor:pointer;color:var(--accent);margin-top:.75rem;font-weight:500}
+.jump{position:fixed;inset-inline:0;bottom:0;z-index:2;padding:.6rem 1.25rem calc(.6rem + env(safe-area-inset-bottom));background:var(--bar);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.jump button{width:100%;min-height:3rem;background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+@media (min-width:900px){.jump{display:none}}
+footer{margin-top:2.5rem;padding:0 .25rem;color:var(--ink2);font-size:.8rem;max-width:44rem;margin-inline:auto;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.menu{transform:none}}
+@media (prefers-reduced-transparency:reduce){.jump{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (prefers-contrast:more){:root{--line:var(--ink);--ink2:var(--ink)}fieldset,.res,.note,.empty,.line{border:1px solid var(--ink)}}
 </style>
 </head>
 <body>
-<main>
-<h1>מתארך התעודות</h1>
-<p class="sub">מזינים את מה שכתוב בתעודה, גם אם חלקי, ומקבלים את כל התאריכים שמתיישבים איתו.</p>
-
-<form id="form">
-  <h2 class="label">מה כתוב בתעודה</h2>
-  <div class="group">
-    <label class="row"><span>יום בשבוע</span><select id="weekday"></select></label>
-    <label class="row"><span>יום בחודש</span><select id="day"></select></label>
-    <label class="row"><span>חודש</span><select id="month"></select></label>
-    <label class="row"><span>שנה</span><input type="text" id="year" placeholder="תרמ״ג" autocomplete="off"></label>
+<div class="wrap">
+<header>
+  <h1>מתארך התעודות</h1>
+</header>
+<div class="layout">
+<aside>
+<form id="form" novalidate>
+  <fieldset>
+    <div class="cardhead"><h2>מה כתוב בתעודה</h2><button type="reset" class="clear">נקה</button></div>
+    <div class="cols3">
+      <div class="field"><span>יום בשבוע</span><select id="weekday"></select></div>
+      <div class="field"><span>יום בחודש</span><select id="day"></select></div>
+      <div class="field"><span>חודש</span><select id="month"></select></div>
+    </div>
+    <div class="cols2">
+      <div class="field"><span>פרשת השבוע</span><select id="parsha"></select></div>
+      <div class="field"><span>חג או מועד</span><select id="holiday"></select></div>
+    </div>
+    <div class="cols2 yearrow">
+      <label class="field"><span>שנה</span><input type="text" id="year" placeholder="תרמ״ג" autocomplete="off"></label>
+      <div class="field"><span>נמנית</span><div class="seg" data-for="count" role="group" aria-label="שיטת המניין" style="--n:2"><button type="button" data-v="am">לבריאה</button><button type="button" data-v="se">לשטרות</button></div><select id="count" hidden><option value="am">am</option><option value="se">se</option></select></div>
+    </div>
+    <div class="cols2 prat">
+      <div class="field"><span>פרט</span><div class="seg" data-for="prat" role="group" aria-label="פרט קטן או גדול" style="--n:2"><button type="button" data-v="k">לפ״ק</button><button type="button" data-v="g">לפ״ג</button></div><select id="prat" hidden><option value="k">k</option><option value="g">g</option></select></div>
+      <div class="field" id="alefbox"><span>האלף</span><div class="seg" data-for="alef" role="group" aria-label="האלף" style="--n:3"><button type="button" data-v="5">ה׳</button><button type="button" data-v="4">ד׳</button><button type="button" data-v="3">ג׳</button></div><select id="alef" hidden><option value="5">5</option><option value="4">4</option><option value="3">3</option></select></div>
+    </div>
     <p id="yearinfo" class="hint" aria-live="polite"></p>
-    <label class="row"><span>פרשת השבוע</span><select id="parsha"></select></label>
-    <label class="row"><span>חג או מועד</span><select id="holiday"></select></label>
-    <label class="row check"><span>נכתב בלילה<small>התאריך העברי כבר התחלף, והלועזי הוא של הערב הקודם</small></span><input type="checkbox" id="night"></label>
-  </div>
-
-  <h2 class="label">איפה לחפש</h2>
-  <div class="group">
-    <div class="row"><span>מקום הכתיבה<small>משפיע על הפרשה ועל החגים</small></span>
-      <div class="seg" data-for="place" role="group" aria-label="מקום הכתיבה"><button type="button" data-v="diaspora">חוץ לארץ</button><button type="button" data-v="israel">ארץ ישראל</button></div>
-      <select id="place" hidden><option value="diaspora">diaspora</option><option value="israel">israel</option></select></div>
-    <div class="row"><span>טווח השנים לפי</span>
-      <div class="seg" data-for="era" role="group" aria-label="סוג הלוח"><button type="button" data-v="civil">לועזי</button><button type="button" data-v="hebrew">עברי</button></div>
-      <select id="era" hidden><option value="civil">civil</option><option value="hebrew">hebrew</option></select></div>
-    <label class="row"><span>משנה</span><input type="number" id="from" value="1880" inputmode="numeric" required></label>
-    <label class="row"><span>עד שנה</span><input type="number" id="to" value="1910" inputmode="numeric" required></label>
-  </div>
-
-  <div class="actions"><button class="primary" type="submit">מצא תאריכים</button><button type="reset">נקה</button></div>
+    <label class="check"><span>נכתב בלילה<small>הלועזי הוא של הערב הקודם</small></span><input type="checkbox" role="switch" id="night"></label>
+  </fieldset>
+  <fieldset>
+    <div class="cardhead"><h2>טווח השנים</h2></div>
+    <div class="seg" data-for="era" role="group" aria-label="שיטת השנים בטווח" style="--n:3"><button type="button" data-v="civil">לועזי</button><button type="button" data-v="hebrew">לבריאה</button><button type="button" data-v="se">לשטרות</button></div><select id="era" hidden><option value="civil">civil</option><option value="hebrew">hebrew</option><option value="se">se</option></select>
+    <div class="range"><input type="text" id="from" value="1880" aria-label="משנה" autocomplete="off"><span>עד</span><input type="text" id="to" value="1910" aria-label="עד שנה" autocomplete="off"></div>
+    <p id="rangeinfo" class="hint" aria-live="polite"></p>
+    <div class="field place"><span>מקום הכתיבה</span><div class="seg" data-for="place" role="group" aria-label="מקום הכתיבה" style="--n:2"><button type="button" data-v="diaspora">חוץ לארץ</button><button type="button" data-v="israel">ארץ ישראל</button></div><select id="place" hidden><option value="diaspora">diaspora</option><option value="israel">israel</option></select></div>
+  </fieldset>
 </form>
-
-<div id="out" aria-live="polite"></div>
-
-<footer>
-  החישוב לפי הלוח העברי הקבוע. לפני 1582 התאריך הגרגוריאני הוא חישוב לאחור, והתאריך היוליאני הוא זה שהיה בשימוש.
-  ייתכנו טעויות סופר ומנהגים מקומיים, ולכן יש לאמת כל תיארוך מול ראיות נוספות.
-</footer>
-</main>
+</aside>
+<main id="out" aria-live="polite"></main>
+</div>
+<footer>החישוב לפי הלוח העברי הקבוע. לפני 1582 התאריך הגרגוריאני הוא חישוב לאחור, והתאריך היוליאני הוא זה שהיה בשימוש. ייתכנו טעויות סופר ומנהגים מקומיים, ולכן יש לאמת כל תיארוך מול ראיות נוספות.<div class="credit">פיתוח: מנדי גרינפלד | <span id="thisyear"></span></div></footer>
+</div>
+<div class="jump" id="jump" hidden><button type="button"></button></div>
 
 <script id="calendar">
 // חישוב הלוח העברי. "rd" הוא מספר יום רץ: rd=1 הוא 1.1.0001 גרגוריאני (יום שני), ולכן rd%7=0 הוא יום ראשון.
@@ -365,6 +440,8 @@ const HebCal = (() => {
     tammuz17: 'י״ז בתמוז', av9: 'תשעה באב', av15: 'ט״ו באב'
   };
   const MAX_ROWS = 300;
+  const CLUES = ['weekday', 'day', 'month', 'year', 'parsha', 'holiday'];
+  const SHTAROT = 3449; // שנה לבריאה = שנה לשטרות + 3449 (שנים המתחילות בתשרי)
   const $ = id => document.getElementById(id);
 
   function gematria(n) {
@@ -377,18 +454,18 @@ const HebCal = (() => {
     return s.length > 1 ? s.slice(0, -1) + '״' + s.slice(-1) : s + '׳';
   }
   const dayName = d => gematria(d);
-  const civilText = d => `${d.d}.${d.m}.${d.y}`;
+  const civilText = d => `${d.d}.${d.m}.${d.y > 0 ? d.y : 1 - d.y + ' לפנה״ס'}`;
   const weekdayName = w => w === 'motzash' ? 'מוצש״ק' : w === 6 ? 'שבת' : 'יום ' + WEEKDAYS[w];
   const yearLetters = y => gematria(y % 1000);
 
   function fill(select, options) {
     select.replaceChildren(...options.map(([v, t]) => new Option(t, v)));
   }
-  fill($('weekday'), [['', 'לא ידוע'], ...WEEKDAYS.map((w, i) => [i, i === 6 ? 'שבת' : 'יום ' + 'אבגדהו'[i] + '׳']), ['motzash', 'מוצש״ק']]);
-  fill($('parsha'), [['', 'לא ידוע'], ...PARSHIOT.map((p, i) => [i, p])]);
-  fill($('holiday'), [['', 'לא ידוע'], ...Object.entries(HOLIDAYS)]);
-  fill($('day'), [['', 'לא ידוע'], ['rc', 'ר״ח'], ...Array.from({ length: 30 }, (_, i) => [i + 1, dayName(i + 1)])]);
-  fill($('month'), [['', 'לא ידוע'], ...Object.entries(MONTHS).map(([k, v]) => [k, k === 'adar' ? 'אדר (לא צוין איזה)' : v])]);
+  fill($('weekday'), [['', '—'], ...WEEKDAYS.map((w, i) => [i, i === 6 ? 'שבת' : 'יום ' + 'אבגדהו'[i] + '׳']), ['motzash', 'מוצש״ק']]);
+  fill($('parsha'), [['', '—'], ...PARSHIOT.map((p, i) => [i, p])]);
+  fill($('holiday'), [['', '—'], ...Object.entries(HOLIDAYS)]);
+  fill($('day'), [['', '—'], ['rc', 'ר״ח'], ...Array.from({ length: 30 }, (_, i) => [i + 1, dayName(i + 1)])]);
+  fill($('month'), [['', '—'], ...Object.entries(MONTHS).map(([k, v]) => [k, k === 'adar' ? 'אדר (לא צוין איזה)' : v])]);
 
   function el(tag, text, cls) {
     const e = document.createElement(tag);
@@ -396,204 +473,528 @@ const HebCal = (() => {
     if (cls) e.className = cls;
     return e;
   }
-
-  function row(r, night, motzash) {
-    const civilRd = night ? r.rd - 1 : r.rd;
-    return [
-      motzash ? 'מוצש״ק' : weekdayName(r.weekday),
-      `${dayName(r.day)} ${MONTHS[r.month]} ${gematria(r.year % 1000)}`,
-      r.year + (r.leap ? ' (מעוברת)' : ''),
-      civilText(HebCal.gregorian(civilRd)),
-      civilText(HebCal.julian(civilRd)),
-      r.parsha.map(i => PARSHIOT[i]).join('־'),
-      r.holidays.map(h => HOLIDAYS[h]).join(', ')
-    ];
+  function button(text, onclick, cls) {
+    const b = el('button', text, cls);
+    b.type = 'button';
+    b.onclick = onclick;
+    return b;
   }
 
-  function resultsCard(results, q, night) {
-    const card = el('section', undefined, 'card');
-    const head = el('div', undefined, 'head');
-    head.append(el('h2', results.length === 1 ? 'תאריך אחד מתאים' : `${results.length} תאריכים מתאימים`));
-    const headers = ['יום', 'תאריך עברי', 'שנה', night ? 'גרגוריאני (הערב)' : 'גרגוריאני', night ? 'יוליאני (הערב)' : 'יוליאני', 'פרשה', 'חג'];
-    const motzash = q.weekday === 'motzash';
-    const copy = el('button', 'העתק טבלה');
-    copy.type = 'button';
-    copy.onclick = async () => {
-      const text = [headers, ...results.map(r => row(r, night, motzash))].map(c => c.join('\t')).join('\n');
-      try { await navigator.clipboard.writeText(text); copy.textContent = 'הועתק'; }
-      catch { copy.textContent = 'ההעתקה נחסמה בדפדפן'; }
-    };
-    head.append(copy);
-    card.append(head);
+  const thousandsLetter = n => ' אבגדה'[n] + '׳';
+  const seText = am => { const se = am - SHTAROT; return (se >= 1000 ? thousandsLetter(Math.floor(se / 1000)) : '') + gematria(se % 1000); };
 
-    const wrap = el('div', undefined, 'tablewrap'), table = el('table');
-    const tr = el('tr');
-    tr.append(...headers.map(h => el('th', h)));
-    table.append(tr);
-    for (const r of results.slice(0, MAX_ROWS)) {
-      const line = el('tr');
-      line.append(...row(r, night, motzash).map((c, i) => {
-        const td = el('td', c, i === 3 || i === 4 ? 'num' : '');
-        td.dataset.label = headers[i];
-        return td;
-      }));
-      table.append(line);
+  // האלף של שנה שנכתבה בלי אלפים: לפ״ק הוא תמיד ה׳, ובלפ״ג בוחרים
+  const defaultThousands = () => ($('prat').value === 'g' ? Number($('alef').value) : 5);
+  const yearText = y => (Math.floor(y / 1000) === 5 ? '' : thousandsLetter(Math.floor(y / 1000))) + gematria(y % 1000);
+  const civilYear = y => (y > 0 ? String(y) : `${1 - y} לפנה״ס`);
+
+  // שנה שהוקלדה לפי מניין (am/se). מחזיר שנה לבריאה או null.
+  function readYear(text, count, near) {
+    let t = text.trim()
+      .replace(/(^|\s)(בשנת|שנת)(?=\s)/g, ' ')
+      .replace(/(^|\s)(לשטרות|לבריאה|לבריאת העולם|לפ["״]?[קג])(?=\s|$)/g, ' ').trim();
+    if (/^\d{3,4}$/.test(t)) return count === 'se' ? Number(t) + SHTAROT : Number(t);
+    let thousands = 0;
+    const m = t.match(/^([אבגדה])\s*(?:['׳]|אלפים\s)\s*(.+)$/);
+    if (m) { thousands = 'אבגדה'.indexOf(m[1]) + 1; t = m[2]; }
+    const n = HebCal.parseYear(t);
+    if (n === null) return null;
+    const rest = n >= 5000 && n < 6000 ? n - 5000 : n;
+    const offset = count === 'se' ? SHTAROT : 0;
+    if (thousands) return thousands * 1000 + rest + offset;
+    if (rest >= 1000) return rest + offset;
+    if (count !== 'se') return defaultThousands() * 1000 + rest;
+    // שטרות בלי אלפים: האלף שקרוב ביותר לטווח שנבחר
+    const options = [0, 1, 2].map(k => k * 1000 + rest + SHTAROT);
+    return options.sort((a, b) => Math.abs(a - near) - Math.abs(b - near))[0];
+  }
+
+  // ערך בשדה טווח: מספר, או אותיות (שנה לבריאה / לשטרות)
+  function readBound(id) {
+    const text = $(id).value.trim();
+    if (/^\d+$/.test(text)) return Number(text);
+    if (!/[א-ת]/.test(text)) return NaN;
+    const era = $('era').value;
+    const am = readYear(text, era === 'se' ? 'se' : 'am', 5640);
+    if (am === null) return NaN;
+    return era === 'se' ? am - SHTAROT : era === 'civil' ? am - 3760 : am;
+  }
+  // אמצע הטווח כשנה לבריאה, לצורך השלמת האלפים
+  function middle() {
+    const a = readBound('from'), b = readBound('to'), era = $('era').value;
+    const mid = (a + b) / 2;
+    if (!Number.isFinite(mid)) return 5640;
+    return era === 'civil' ? mid + 3760 : era === 'se' ? mid + SHTAROT : mid;
+  }
+  const formatBound = (am, era) => era === 'civil' ? String(am - 3760) : era === 'se' ? seText(am) : yearText(am);
+  const boundToAm = (v, era) => era === 'civil' ? v + 3760 : era === 'se' ? v + SHTAROT : v;
+
+  function changeEra(next) {
+    const prev = $('era').value;
+    if (prev === next) return;
+    const values = ['from', 'to'].map(readBound);
+    $('era').value = next;
+    ['from', 'to'].forEach((id, i) => { if (Number.isFinite(values[i])) $(id).value = formatBound(boundToAm(values[i], prev), next); });
+  }
+
+  // ---------- תפריטי בחירה ----------
+  // ה-select נשאר מוסתר ומחזיק את הערך; הכפתור והתפריט הם התצוגה שלו.
+  const COLUMNS = { weekday: 2, day: 5, month: 3, parsha: 3, holiday: 2 };
+  const menu = el('div', undefined, 'menu'), opts = el('div', undefined, 'opts'), scrim = el('div', undefined, 'scrim');
+  menu.id = 'menu'; opts.setAttribute('role', 'listbox'); scrim.hidden = true;
+  menu.append(opts);
+  document.body.append(scrim, menu);
+  const triggers = new Map();
+  let openSelect = null;
+
+  for (const id of Object.keys(COLUMNS)) {
+    const select = $(id), label = select.previousElementSibling.textContent;
+    const b = button('', () => (openSelect === select ? closeMenu() : openMenu(select)), 'dd');
+    b.setAttribute('aria-haspopup', 'listbox');
+    b.setAttribute('aria-expanded', 'false');
+    b.dataset.label = label;
+    b.onkeydown = e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openMenu(select); } };
+    select.hidden = true;
+    select.after(b);
+    triggers.set(select, b);
+  }
+
+  function openMenu(select) {
+    closeMenu(false);
+    openSelect = select;
+    const trigger = triggers.get(select);
+    opts.style.setProperty('--cols', COLUMNS[select.id]);
+    opts.setAttribute('aria-label', trigger.dataset.label);
+    opts.replaceChildren(...[...select.options].map(o => {
+      const b = button(o.value === '' ? 'לא ידוע' : o.textContent, () => {
+        select.value = o.value;
+        closeMenu();
+        select.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      b.dataset.v = o.value;
+      b.tabIndex = -1;
+      b.setAttribute('role', 'option');
+      b.setAttribute('aria-selected', String(o.value === select.value));
+      return b;
+    }));
+    // התפריט נפתח מתוך הכפתור: מתחתיו, ואם אין מקום – מעליו
+    const r = trigger.getBoundingClientRect();
+    const width = Math.max(r.width, select.id === 'day' || select.id === 'parsha' || select.id === 'month' ? 340 : 280);
+    const below = innerHeight - r.bottom - 16, above = r.top - 16;
+    const up = below < 340 && above > below;
+    menu.style.width = width + 'px';
+    menu.style.left = Math.max(8, Math.min(r.right - width, innerWidth - width - 8)) + 'px';
+    menu.style.top = up ? 'auto' : r.bottom + 8 + 'px';
+    menu.style.bottom = up ? innerHeight - r.top + 8 + 'px' : 'auto';
+    menu.style.maxHeight = Math.min(up ? above : below, 460) + 'px';
+    menu.style.transformOrigin = up ? 'bottom right' : 'top right';
+    trigger.setAttribute('aria-expanded', 'true');
+    trigger.setAttribute('aria-controls', 'menu');
+    scrim.hidden = false;
+    menu.classList.add('open');
+    const current = opts.querySelector('[aria-selected=true]') || opts.firstElementChild;
+    current.tabIndex = 0;
+    current.focus({ preventScroll: true });
+    opts.scrollTop = Math.max(0, current.offsetTop - opts.clientHeight / 2);
+  }
+
+  function closeMenu(refocus = true) {
+    if (!openSelect) return;
+    const trigger = triggers.get(openSelect);
+    openSelect = null;
+    trigger.setAttribute('aria-expanded', 'false');
+    menu.classList.remove('open');
+    scrim.hidden = true;
+    if (refocus) trigger.focus({ preventScroll: true });
+  }
+
+  menu.addEventListener('keydown', e => {
+    const list = [...opts.children], i = list.indexOf(document.activeElement), cols = COLUMNS[openSelect?.id] || 1;
+    if (e.key === 'Escape') { e.preventDefault(); return closeMenu(); }
+    if (e.key === 'Tab') { e.preventDefault(); return closeMenu(); }
+    // "לא ידוע" תופס שורה שלמה, ולכן התנועה למעלה ולמטה מתחשבת בו
+    const next = { ArrowRight: i - 1, ArrowLeft: i + 1, ArrowUp: i <= cols ? 0 : i - cols,
+      ArrowDown: i === 0 ? 1 : Math.min(i + cols, list.length - 1), Home: 0, End: list.length - 1 }[e.key];
+    if (next === undefined || !list[next]) return;
+    e.preventDefault();
+    list[next].focus();
+  });
+  addEventListener('pointerdown', e => {
+    if (openSelect && !menu.contains(e.target) && !triggers.get(openSelect).contains(e.target)) closeMenu(false);
+  });
+  addEventListener('scroll', e => { if (openSelect && innerWidth > 600 && !menu.contains(e.target)) closeMenu(false); }, true);
+  addEventListener('resize', () => closeMenu(false));
+
+  // קריאת הטופס. מחזיר { q } או { error } או { empty }
+  function readQuery() {
+    const yearText = $('year').value.trim();
+    const year = yearText ? readYear(yearText, $('count').value, middle()) : null;
+    if (yearText && (year === null || year < 3450 || year > 6200)) return { error: 'לא הצלחתי לקרוא את השנה. כתבו אותיות (תרמ״ג) או מספר (5643).' };
+    const wd = $('weekday').value, day = $('day').value;
+    const q = {
+      weekday: wd === '' ? null : wd === 'motzash' ? 'motzash' : Number(wd),
+      day: day === '' ? null : day === 'rc' ? 'rc' : Number(day),
+      month: $('month').value || null,
+      parsha: $('parsha').value === '' ? null : Number($('parsha').value),
+      holiday: $('holiday').value || null,
+      year,
+      israel: $('place').value === 'israel',
+      era: $('era').value,
+      from: readBound('from'),
+      to: readBound('to')
+    };
+    // החישוב מכיר שנים לועזיות ולבריאה; שטרות מומרות לבריאה
+    if (q.era === 'se') Object.assign(q, { era: 'hebrew', from: q.from + SHTAROT, to: q.to + SHTAROT });
+    if (q.weekday === null && q.day === null && q.month === null && q.parsha === null && !q.holiday && !q.year) return { empty: true };
+    if (!q.year) {
+      const [min, max] = q.era === 'civil' ? [1, 2500] : [3450, 6200];
+      if (!Number.isInteger(q.from) || !Number.isInteger(q.to) || q.from < min || q.to > max)
+        return { error: 'לא הצלחתי לקרוא את הטווח. כתבו שנים באותיות (תר״מ) או במספרים (5640, 1880).' };
+      if (q.from > q.to) return { error: 'שנת ההתחלה מאוחרת משנת הסיום.' };
+      if (q.to - q.from > 500) return { error: 'הטווח רחב מדי. אפשר לחפש עד 500 שנה בכל פעם.' };
     }
-    wrap.append(table);
-    card.append(wrap);
-    if (results.length > MAX_ROWS)
-      card.append(el('p', `מוצגים ${MAX_ROWS} הראשונים. כדאי להוסיף פרט או לצמצם את הטווח. ההעתקה כוללת את כולם.`, 'warn'));
+    return { q };
+  }
+
+  // שינוי שדות מתוך התוצאות (הסרת פרט או החלת תיקון)
+  function change(values) {
+    if (values.era) changeEra(values.era);
+    if ('year' in values && values.year) $('count').value = 'am';
+    for (const [id, v] of Object.entries(values)) if (id !== 'era') $(id).value = v;
+    render();
+  }
+
+  function chips() {
+    const ul = el('ul', undefined, 'chips');
+    for (const id of CLUES) {
+      const control = $(id);
+      if (!control.value.trim()) continue;
+      const label = control.closest('.field').firstElementChild.textContent;
+      const value = control.tagName === 'SELECT' ? control.selectedOptions[0].textContent : control.value.trim();
+      const b = button(`${label}: ${value} ✕`, () => change({ [id]: '' }));
+      b.setAttribute('aria-label', `הסרת ${label}: ${value}`);
+      const li = el('li'); li.append(b); ul.append(li);
+    }
+    return ul;
+  }
+
+  const rowText = (r, night, motzash) => {
+    const civilRd = night ? r.rd - 1 : r.rd;
+    return {
+      weekday: motzash ? 'מוצש״ק' : weekdayName(r.weekday),
+      hebrew: `${dayName(r.day)} ${MONTHS[r.month]} ${yearText(r.year)}`,
+      year: r.year + (r.leap ? ' (מעוברת)' : ''),
+      greg: civilText(HebCal.gregorian(civilRd)),
+      jul: civilText(HebCal.julian(civilRd)),
+      parsha: r.parsha.map(i => PARSHIOT[i]).join('־'),
+      holiday: r.holidays.map(h => HOLIDAYS[h]).join(', ')
+    };
+  };
+
+  // ציר הזמן: כל קו הוא תאריך אפשרי. הימין הוא המוקדם.
+  function timeline(results, list) {
+    const at = rd => { const g = HebCal.gregorian(rd); return g.y + (g.m - 1) / 12 + (g.d - 1) / 365; };
+    const first = Math.floor(at(results[0].rd)), last = Math.ceil(at(results[results.length - 1].rd) + .001);
+    const span = Math.max(1, last - first);
+    const line = el('div', undefined, 'line');
+    const track = el('div', undefined, 'track');
+    line.append(track);
+    results.slice(0, MAX_ROWS).forEach((r, i) => {
+      const t = button(undefined, () => {
+        for (const n of [...list.children, ...line.querySelectorAll('.tick')]) n.classList.remove('on');
+        list.children[i].classList.add('on'); t.classList.add('on');
+        list.children[i].scrollIntoView({ block: 'center' });
+      }, 'tick');
+      t.style.insetInlineStart = (at(r.rd) - first) / span * 100 + '%';
+      t.title = civilText(HebCal.gregorian(r.rd));
+      t.setAttribute('aria-label', 'מעבר לתאריך ' + t.title);
+      track.append(t);
+    });
+    const a = el('span', String(first), 'yr'); a.style.insetInlineStart = '0';
+    const b = el('span', String(last), 'yr'); b.style.insetInlineEnd = '0';
+    track.append(a, b);
+    return line;
+  }
+
+  // בונה דף HTML עצמאי עם הטבלה ומחזיר כתובת זמנית שלו
+  function tableUrl(results, night, motzash) {
+    const doc = document.implementation.createHTMLDocument('תאריכים אפשריים');
+    doc.documentElement.lang = 'he';
+    doc.documentElement.dir = 'rtl';
+    const meta = doc.createElement('meta');
+    meta.setAttribute('charset', 'utf-8');
+    // אותו גיליון סגנון ואותם גופנים כמו בדף הראשי, ועוד כללים לטבלה
+    const font = document.querySelector('link[rel=stylesheet]').cloneNode();
+    const style = doc.createElement('style');
+    style.textContent = document.querySelector('style').textContent + `
+.wrap{max-width:80rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.tablecard{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:.5rem 1rem;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:.65rem .6rem;text-align:right;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:.8rem;color:var(--accent);font-weight:700}
+td.greg{display:table-cell;font-size:1rem}
+td.heb{font:400 1rem var(--title)}
+@page{size:landscape;margin:12mm}
+@media print{:root{--bg:#fff;--surface:#fff;--ink:#000;--ink2:#444;--line:#bbb;--accent:#0b6e5f}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:11px}header button{display:none}.tablecard{box-shadow:none;padding:0}.wrap{padding:0}}`;
+    doc.head.prepend(meta);
+    const viewport = doc.createElement('meta');
+    viewport.name = 'viewport';
+    viewport.content = 'width=device-width, initial-scale=1';
+    doc.head.append(viewport, font, style);
+    const add = (parent, tag, text) => { const e = doc.createElement(tag); if (text !== undefined) e.textContent = text; parent.append(e); return e; };
+    const wrap = add(doc.body, 'div');
+    wrap.className = 'wrap';
+    const top = add(wrap, 'header');
+    add(top, 'h1', 'מתארך התעודות');
+    add(top, 'button', 'הדפסה').setAttribute('onclick', 'print()');
+    add(wrap, 'p', results.length === 1 ? 'תאריך אחד אפשרי' : `${results.length} תאריכים אפשריים`).className = 'count';
+    const given = [...document.querySelectorAll('.chips button')].map(b => b.textContent.replace(' ✕', ''));
+    const chipList = add(wrap, 'ul');
+    chipList.className = 'chips';
+    for (const g of [...given, 'מקום הכתיבה: ' + ($('place').value === 'israel' ? 'ארץ ישראל' : 'חוץ לארץ')]) add(add(chipList, 'li'), 'button', g);
+    const card = add(wrap, 'div');
+    card.className = 'tablecard';
+    const table = add(card, 'table'), head = add(table, 'tr');
+    for (const h of ['יום', 'תאריך עברי', 'שנה לבריאה', 'שנה לשטרות', night ? 'גרגוריאני (הערב)' : 'גרגוריאני', night ? 'יוליאני (הערב)' : 'יוליאני', 'פרשה', 'חג'])
+      add(head, 'th', h);
+    for (const r of results) {
+      const t = rowText(r, night, motzash), tr = add(table, 'tr');
+      [t.weekday, t.hebrew, t.year, seText(r.year), t.greg, t.jul, t.parsha, t.holiday].forEach((c, i) => {
+        const td = add(tr, 'td', c);
+        if (i === 1) td.className = 'heb';
+        if (i === 4) td.className = 'greg';
+      });
+    }
+    add(add(wrap, 'footer'), 'div', document.querySelector('.credit').textContent).className = 'credit';
+    return URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + doc.documentElement.outerHTML], { type: 'text/html;charset=utf-8' }));
+  }
+  function download(url) {
+    const a = el('a');
+    a.href = url;
+    a.download = 'תאריכים אפשריים.html';
+    document.body.append(a);
+    a.click();
+    a.remove();
+  }
+
+  // כרטיס המרה: אותה שנה בשלושת המניינים
+  function conversion(am) {
+    const card = el('section', undefined, 'convert');
+    card.append(el('h2', 'המרת השנה'));
+    const list = el('dl');
+    const item = (name, main, sub) => {
+      const box = el('div');
+      box.append(el('dt', name), el('dd', main));
+      if (sub) box.append(el('small', sub));
+      list.append(box);
+    };
+    item('לבריאה', thousandsLetter(Math.floor(am / 1000)) + gematria(am % 1000), String(am));
+    if (am > SHTAROT) item('לשטרות', seText(am), String(am - SHTAROT));
+    item('לועזי', `${civilYear(am - 3761)} / ${civilYear(am - 3760)}`, 'מתשרי עד אלול');
+    card.append(list);
     return card;
   }
 
-  // כשאין תוצאה: משנים פרט אחד בכל פעם ומראים מה כן מסתדר
+  function showResults(out, results, q, night) {
+    const motzash = q.weekday === 'motzash';
+    const status = el('div', undefined, 'status');
+    status.append(el('h2', results.length === 1 ? 'תאריך אחד אפשרי' : `${results.length} תאריכים אפשריים`, 'count'));
+    const actions = el('div', undefined, 'actions');
+    const page = () => tableUrl(results, night, motzash);
+    actions.append(
+      button('פתיחת טבלה', () => { const url = page(); if (!window.open(url, '_blank')) download(url); }),
+      button('הורדת קובץ', () => download(page())));
+    status.append(actions);
+
+    const list = el('ol', undefined, 'results');
+    for (const r of results.slice(0, MAX_ROWS)) {
+      const t = rowText(r, night, motzash);
+      const li = el('li', undefined, 'res');
+      const heb = el('div', `${t.weekday}, ${t.hebrew}`, 'heb');
+      if (t.holiday) heb.append(el('span', t.holiday, 'tag'));
+      const se = ($('count').value === 'se' && $('year').value.trim()) || $('era').value === 'se';
+      const meta = el('div', [t.year, se && seText(r.year) + ' לשטרות', t.parsha && 'פרשת ' + t.parsha].filter(Boolean).join(' · '), 'meta');
+      const dates = el('div', undefined, 'dates');
+      const g = el('bdi', t.greg); g.dir = 'ltr';
+      const j = el('bdi', t.jul); j.dir = 'ltr';
+      const greg = el('span', undefined, 'greg'); greg.append(g);
+      const jul = el('span', night ? 'בערב, יוליאני ' : 'יוליאני ', 'jul'); jul.append(j);
+      dates.append(greg, jul);
+      li.append(heb, dates, meta);
+      list.append(li);
+    }
+    out.append(status, chips());
+    if (results.length > 1) out.append(timeline(results, list));
+    out.append(list);
+    if (results.length > MAX_ROWS) out.append(el('p', `מוצגים ${MAX_ROWS} הראשונים. כדאי להוסיף פרט או לצמצם את הטווח. ההעתקה כוללת את כולם.`, 'hint'));
+  }
+
+  // כשאין תוצאה: משנים פרט אחד בכל פעם. כל הצעה היא כפתור שמחיל אותה.
   function alternatives(q) {
     const items = [], months = [];
     const uniq = a => [...new Set(a)];
     const yearsOf = rs => {
       const ys = uniq(rs.map(r => r.year));
-      return ys.slice(0, 6).map(y => `${gematria(y % 1000)} (${y})`).join(', ') + (ys.length > 6 ? ` ועוד ${ys.length - 6}` : '');
+      return ys.slice(0, 6).map(yearText).join(', ') + (ys.length > 6 ? ` ועוד ${ys.length - 6}` : '');
     };
+    const add = (to, label, rs, values) => { if (rs.length) to.push({ label, years: yearsOf(rs), values }); };
+    const find = extra => HebCal.search({ ...q, ...extra });
 
-    const others = q.day || q.month || q.parsha !== null || q.holiday;
     if (q.year) {
       for (const delta of [-1, 1, -2, 2, -3, 3]) {
         const y = q.year + delta;
-        if (HebCal.search({ ...q, year: y }).length) items.push(`אם השנה היא ${yearLetters(y)} (${y})`);
+        add(items, `לשנות את השנה ל־${yearText(y)}`, find({ year: y }), { year: yearText(y) });
       }
-      const rs = HebCal.search({ ...q, year: null, from: q.year - 30, to: q.year + 30, era: 'hebrew' });
-      if (rs.length) items.push(`שנים קרובות שבהן כל שאר הפרטים מסתדרים: ${yearsOf(rs)}`);
+      add(items, 'בלי השנה, בטווח של 30 שנה לכל צד', find({ year: null, era: 'hebrew', from: q.year - 30, to: q.year + 30 }),
+        { year: '', era: 'hebrew', from: yearText(q.year - 30), to: yearText(q.year + 30) });
     }
-    if (q.parsha !== null) {
-      const rs = HebCal.search({ ...q, parsha: null });
-      const ps = uniq(rs.flatMap(r => r.parsha));
-      if (rs.length) items.push(ps.length > 8 ? `בלי הפרשה: ${yearsOf(rs)}` : `אם הפרשה היא ${ps.map(i => PARSHIOT[i]).join(' / ')}: ${yearsOf(rs)}`);
-    }
-    if (q.holiday) {
-      const rs = HebCal.search({ ...q, holiday: null });
-      if (rs.length) items.push(`בלי החג: ${yearsOf(rs)}`);
-    }
-    const flipped = HebCal.search({ ...q, israel: !q.israel });
-    if (flipped.length) items.push(`אם נכתב ב${q.israel ? 'חוץ לארץ' : 'ארץ ישראל'}: ${yearsOf(flipped)}`);
-    if (q.weekday !== null) {
-      const rs = HebCal.search({ ...q, weekday: null });
+    const others = q.day || q.month || q.parsha !== null || q.holiday;
+    if (q.weekday !== null && others) {
+      const rs = find({ weekday: null });
       for (const w of uniq(rs.map(r => r.weekday)).sort())
-        if (others) items.push(`אם היום הוא ${weekdayName(w)}: ${yearsOf(rs.filter(r => r.weekday === w))}`);
+        add(items, `לשנות את היום בשבוע ל${weekdayName(w)}`, rs.filter(r => r.weekday === w), { weekday: w });
     }
-    if (q.day && q.day !== 'rc') {
+    if (q.day && q.day !== 'rc')
       for (const delta of [-1, 1, -2, 2]) {
         const d = q.day + delta;
-        if (d < 1 || d > 30) continue;
-        const rs = HebCal.search({ ...q, day: d });
-        if (rs.length) items.push(`אם היום בחודש הוא ${dayName(d)}: ${yearsOf(rs)}`);
+        if (d >= 1 && d <= 30) add(items, `לשנות את היום בחודש ל־${dayName(d)}`, find({ day: d }), { day: d });
       }
-    }
+    if (q.parsha !== null) add(items, 'להסיר את הפרשה', find({ parsha: null }), { parsha: '' });
+    if (q.holiday) add(items, 'להסיר את החג', find({ holiday: null }), { holiday: '' });
+    add(items, `לחשב לפי ${q.israel ? 'חוץ לארץ' : 'ארץ ישראל'}`, find({ israel: !q.israel }), { place: q.israel ? 'diaspora' : 'israel' });
     if (q.month) {
-      const rs = HebCal.search({ ...q, month: null });
+      const rs = find({ month: null });
       for (const m of uniq(rs.map(r => r.month)))
-        months.push(`אם החודש הוא ${MONTHS[m]}: ${yearsOf(rs.filter(r => r.month === m))}`);
+        add(months, `לשנות את החודש ל${MONTHS[m]}`, rs.filter(r => r.month === m), { month: m });
     }
-    const wide = q.year ? [] : HebCal.search({ ...q, from: q.from - 20, to: q.to + 20 });
-    if (wide.length) items.push(`אם מרחיבים את הטווח ב־20 שנה לכל צד: ${yearsOf(wide)}`);
+    if (!q.year) {
+      const show = v => q.era === 'civil' ? v : formatBound(v, $('era').value);
+      add(items, 'להרחיב את הטווח ב־20 שנה לכל צד', find({ from: q.from - 20, to: q.to + 20 }), { from: show(q.from - 20), to: show(q.to + 20) });
+    }
     return { items, months };
   }
 
-  // צירוף שאינו קיים באף שנה (בדיקה על פני 2,000 שנה, יותר ממה שנדרש להופעת כל סוגי השנים)
+  // צירוף שאינו קיים באף שנה (בדיקה על פני 2,000 שנה)
   const neverOccurs = q => HebCal.search({ ...q, year: null, era: 'hebrew', from: 4700, to: 6700 }).length === 0;
 
-  $('form').addEventListener('submit', () => setTimeout(() => $('out').firstElementChild?.scrollIntoView({ block: 'nearest' })));
-  $('form').addEventListener('submit', event => {
-    event.preventDefault();
-    const out = $('out');
-    out.replaceChildren();
-    const fail = msg => { const c = el('section', undefined, 'card'); c.append(el('p', msg, 'warn')); out.append(c); };
-
-    const day = $('day').value;
-    const yearText = $('year').value.trim();
-    const year = yearText ? HebCal.parseYear(yearText) : null;
-    if (yearText && (year === null || year < 3762 || year > 6200)) return fail('לא הצלחתי לקרוא את השנה. כתבו אותיות (תרמ״ג) או מספר (5643).');
-    const weekdayValue = $('weekday').value;
-    const q = {
-      weekday: weekdayValue === '' ? null : weekdayValue === 'motzash' ? 'motzash' : Number(weekdayValue),
-      parsha: $('parsha').value === '' ? null : Number($('parsha').value),
-      holiday: $('holiday').value || null,
-      year,
-      israel: $('place').value === 'israel',
-      day: day === '' ? null : day === 'rc' ? 'rc' : Number(day),
-      month: $('month').value || null,
-      era: $('era').value,
-      from: Number($('from').value),
-      to: Number($('to').value)
-    };
-    const [min, max] = q.era === 'civil' ? [1, 2500] : [3762, 6200];
-    if (!q.year && (!Number.isInteger(q.from) || !Number.isInteger(q.to) || q.from < min || q.to > max))
-      return fail(`יש להזין שנים בין ${min} ל־${max}.`);
-    if (!q.year && q.from > q.to) return fail('שנת ההתחלה מאוחרת משנת הסיום.');
-    if (!q.year && q.to - q.from > 500) return fail('הטווח רחב מדי. אפשר לחפש עד 500 שנה בכל פעם.');
-    if (q.weekday === null && q.day === null && q.month === null && q.parsha === null && !q.holiday && !q.year)
-      return fail('יש להזין לפחות פרט אחד.');
-
-    const night = $('night').checked || q.weekday === 'motzash';
-    const results = HebCal.search(q);
-    if (results.length) return out.append(resultsCard(results, q, night));
-
-    const card = el('section', undefined, 'card');
-    card.append(el('h2', 'אין תאריך שמתאים לכל הפרטים'));
-    if (neverOccurs(q)) card.append(el('p', 'הצירוף הזה אינו אפשרי בלוח העברי באף שנה, ולכן אחד הפרטים שגוי או נקרא לא נכון.', 'warn'));
+  function showNone(out, q) {
+    const note = el('section', undefined, 'note');
+    note.append(el('h2', 'אין תאריך שמתאים לכל הפרטים'));
+    note.append(el('p', neverOccurs(q)
+      ? 'הצירוף הזה אינו אפשרי בלוח העברי באף שנה. אחד הפרטים שגוי או נקרא לא נכון.'
+      : 'הצירוף אפשרי, אבל לא בשנים שנבדקו.'));
     const { items, months } = alternatives(q);
-    const list = texts => { const ul = el('ul'); ul.append(...texts.map(t => el('li', t))); return ul; };
-    if (items.length || months.length) card.append(el('p', 'מה כן מסתדר, בשינוי של פרט אחד:'));
-    if (items.length) card.append(list(items));
+    const fixes = list => {
+      const ul = el('ul', undefined, 'fixes');
+      for (const f of list) {
+        const b = button(f.label, () => change(f.values));
+        b.append(el('small', 'שנים: ' + f.years));
+        const li = el('li'); li.append(b); ul.append(li);
+      }
+      return ul;
+    };
+    if (items.length) note.append(fixes(items));
     if (months.length) {
       const more = el('details');
-      more.append(el('summary', `חודש אחר (${months.length} אפשרויות)`), list(months));
-      card.append(more);
+      more.append(el('summary', `חודש אחר (${months.length} אפשרויות)`), fixes(months));
+      note.append(more);
     }
-    out.append(card);
-  });
+    out.append(chips(), note);
+  }
 
-  // מראים מיד איך נקראה השנה, וכשיש שנה הטווח אינו בשימוש
-  $('year').addEventListener('input', () => {
+  function showEmpty(out) {
+    const box = el('div', undefined, 'empty');
+    box.append(el('p', 'בחרו לפחות פרט אחד ממה שכתוב בתעודה. התוצאות מתעדכנות מיד.'));
+    box.append(button('דוגמה: יום ד׳, כ׳ טבת', () => change({ weekday: 3, day: 20, month: 'tevet' })));
+    out.append(box);
+  }
+
+  // מצב הטופס: סימון שדות מלאים, קריאת השנה, וכפתורי הבחירה
+  function syncForm() {
+    for (const id of CLUES) $(id).closest('.field').classList.toggle('set', !!$(id).value.trim());
+    for (const [select, b] of triggers) {
+      b.textContent = select.value === '' ? 'בחירה' : select.selectedOptions[0].textContent;
+      b.setAttribute('aria-label', `${b.dataset.label}: ${select.value === '' ? 'לא ידוע' : b.textContent}`);
+    }
     const text = $('year').value.trim();
-    const y = text ? HebCal.parseYear(text) : null;
+    const y = text ? readYear(text, $('count').value, middle()) : null;
     $('yearinfo').textContent = !text ? '' : y
-      ? `נקרא כשנת ${y} (${yearLetters(y)}), מתחילה בסתיו ${y - 3761}. טווח השנים אינו בשימוש.`
+      ? `נקרא: ${y} לבריאה${$('count').value === 'se' ? ` (${seText(y)} לשטרות)` : ''}. הטווח אינו בשימוש.`
       : 'עדיין לא זוהתה שנה.';
+    const a = readBound('from'), b = readBound('to'), era = $('era').value;
+    const am = [a, b].map(v => boundToAm(v, era));
+    $('rangeinfo').textContent = y || !am.every(Number.isFinite) ? ''
+      : era === 'civil' ? `${yearText(am[0])} – ${yearText(am[1] + 1)} לבריאה`
+      : `${am[0]}–${am[1]} לבריאה, ${civilYear(am[0] - 3761)}–${civilYear(am[1] - 3760)} לועזי`;
+    $('alefbox').style.visibility = $('prat').value === 'g' ? 'visible' : 'hidden';
+    document.querySelector('.prat').hidden = $('count').value === 'se' && era !== 'hebrew';
     for (const id of ['era', 'from', 'to']) $(id).disabled = !!y;
-  });
-
-  // בקרה מקוטעת: הכפתורים משקפים את הערך של הרשימה המוסתרת
-  function syncSegments() {
-    for (const seg of document.querySelectorAll('.seg'))
+    for (const seg of document.querySelectorAll('.seg')) {
+      seg.dataset.i = $(seg.dataset.for).selectedIndex;
       for (const b of seg.children) {
         b.setAttribute('aria-pressed', String($(seg.dataset.for).value === b.dataset.v));
         b.disabled = $(seg.dataset.for).disabled;
       }
+    }
   }
+
+  let timer, resultsVisible = false;
+  function render() {
+    clearTimeout(timer);
+    syncForm();
+    const out = $('out'), { q, error, empty } = readQuery();
+    out.replaceChildren();
+    let summary = '';
+    if (empty) showEmpty(out);
+    else if (error) out.append(el('p', error, 'note'));
+    else {
+      const night = $('night').checked || q.weekday === 'motzash';
+      const onlyYear = q.year && q.weekday === null && q.day === null && q.month === null && q.parsha === null && !q.holiday;
+      if (q.year) out.append(conversion(q.year));
+      const results = onlyYear ? [] : HebCal.search(q);
+      if (onlyYear) {
+        out.append(chips(), el('p', 'להוצאת תאריכים מדויקים הוסיפו פרט נוסף: יום, חודש, פרשה או חג.', 'note'));
+        summary = 'המרת השנה';
+      } else if (results.length) { showResults(out, results, q, night); summary = results.length === 1 ? 'תאריך אחד אפשרי' : `${results.length} תאריכים אפשריים`; }
+      else { showNone(out, q); summary = 'אין תאריך מתאים'; }
+    }
+    $('jump').firstElementChild.textContent = summary + ' ↓';
+    $('jump').dataset.has = summary ? '1' : '';
+    syncJump();
+  }
+
+  // בטלפון התוצאות מתחת לטופס, ולכן פס תחתון אומר כמה יש ומוביל אליהן
+  function syncJump() {
+    $('jump').hidden = !$('jump').dataset.has || $('out').getBoundingClientRect().top < innerHeight - 80;
+  }
+  $('jump').firstElementChild.onclick = () => $('out').scrollIntoView();
+  addEventListener('scroll', syncJump, { passive: true });
+  addEventListener('resize', syncJump);
+
+  // בחירה מרשימה מעדכנת מיד; בהקלדה ממתינים רגע לסוף המילה
+  // אותיות בטווח לועזי: עוברים למניין לבריאה
+  for (const id of ['from', 'to'])
+    $(id).addEventListener('change', () => {
+      if ($('era').value === 'civil' && /[א-ת]/.test($(id).value)) { changeEra('hebrew'); render(); }
+    });
+  $('form').addEventListener('input', e => {
+    if (e.target.matches('input[type=text]')) { clearTimeout(timer); syncForm(); timer = setTimeout(render, 300); }
+    else render();
+  });
+  $('form').addEventListener('submit', e => { e.preventDefault(); render(); });
+  $('form').addEventListener('reset', () => setTimeout(render));
   for (const seg of document.querySelectorAll('.seg'))
     seg.addEventListener('click', e => {
       const b = e.target.closest('button');
       if (!b) return;
-      $(seg.dataset.for).value = b.dataset.v;
-      $(seg.dataset.for).dispatchEvent(new Event('change'));
-      syncSegments();
+      const id = seg.dataset.for;
+      change({ [id]: b.dataset.v });
     });
-  $('year').addEventListener('input', syncSegments);
-  $('form').addEventListener('reset', () => setTimeout(() => {
-    $('out').replaceChildren();
-    $('year').dispatchEvent(new Event('input'));
-  }));
-  syncSegments();
-
-  // אם הטווח לא שונה ביד, מתאימים אותו לסוג הלוח
-  $('era').addEventListener('change', () => {
-    const hebrew = $('era').value === 'hebrew';
-    const shift = hebrew ? 3760 : -3760;
-    for (const id of ['from', 'to']) {
-      const v = Number($(id).value);
-      if (hebrew ? v < 3000 : v > 3000) $(id).value = v + shift;
-    }
-  });
+  $('thisyear').textContent = new Date().getFullYear();
+  render();
 })();
 </script>
 </body>
